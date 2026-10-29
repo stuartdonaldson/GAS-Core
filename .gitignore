@@ -23,3 +23,4 @@ local.settings.json
 
 # Python bytecode caches
 __pycache__/
+desktop.ini
