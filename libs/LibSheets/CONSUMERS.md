@@ -7,7 +7,7 @@ follow-up). Update this file whenever a project migrates or pins a new version.
 | Project | Path | Pinned version | Migrated? | bd issue |
 |---|---|---|---|---|
 | F3Go30 | `GApps/apps/F3Go30/script/libSheets.js` | unpinned (forked copy) | No | GAS-Core-9zj |
-| Groups-Users | `GApps/apps/Groups-Users/scripts/libSheets.js` | unpinned (source of v1.0.0) | No | GAS-Core-82p |
+| Groups-Users | `GApps/apps/Groups-Users/scripts/libSheets.js` | libsheets-v1.0.1 (vendored flat copy, ADR-0007) | Yes | GAS-Core-82p |
 | Group-Management | `GApps/apps/Group-Management/libSheets.js` | unpinned (forked copy, older API) | No | GAS-Core-1je |
 | BreezeContactImporter | `GApps/apps/BreezeContactImporter/libSheets.js` | unpinned (forked copy, older API) | No | GAS-Core-brt |
 | G-U-bkp | `GApps/apps/G-U-bkp/scripts/libSheets.js` | unpinned (forked copy, older API) | No | GAS-Core-het |
