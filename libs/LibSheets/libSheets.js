@@ -610,7 +610,7 @@ class ManagedSheet {
     const maxColumnWidth = 200;
     const numColumns = this.data[0].length;
     if (this.updatesPending) {
-      this.sheet.getRange(1,this.sheet.getLastRow(), this.sheet.getLastColumn).setValues(this.data);
+      this.sheet.getRange(1, 1, this.data.length, numColumns).setValues(this.data);
       this.updatesPending = 0;
     }
     for (let col = 1; col <= numColumns; col++) {
@@ -732,6 +732,7 @@ if (typeof module !== 'undefined' && module.exports) {
     resolveManagedHeaderMap_,
     findRowIndexByNormalizedValue_,
     buildSharedHeaderCopyPlan_,
-    sheetHasContent_
+    sheetHasContent_,
+    ManagedSheet
   };
 }

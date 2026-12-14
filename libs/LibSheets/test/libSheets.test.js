@@ -212,3 +212,50 @@ describe('sheetHasContent_', () => {
     assert.equal(sheetHasContent_([null, ['value']]), true);
   });
 });
+
+describe('ManagedSheet.formatSheet', () => {
+  const { ManagedSheet } = require('../libSheets.js');
+
+  function makeSheet(updatesPending) {
+    const calls = { getRange: [], setValues: [], resized: [], widths: {}, wraps: [] };
+    const widths = { 1: 100, 2: 400 };
+    const sheet = {
+      // Mirrors the real Sheet API: getRange(row, col, numRows, numCols).
+      getRange(...args) {
+        calls.getRange.push(args);
+        return {
+          setValues: (v) => calls.setValues.push({ args, v }),
+          setWrap: (w) => calls.wraps.push(w),
+        };
+      },
+      getLastRow: () => 3,
+      getLastColumn: () => 2,
+      getMaxRows: () => 1000,
+      autoResizeColumn: (c) => calls.resized.push(c),
+      getColumnWidth: (c) => calls.widths[c] ?? widths[c],
+      setColumnWidth: (c, w) => { calls.widths[c] = w; },
+    };
+    const ms = Object.create(ManagedSheet.prototype);
+    ms.sheet = sheet;
+    ms.data = [['a', 'b'], ['1', '2'], ['3', '4']];
+    ms.updatesPending = updatesPending;
+    return { ms, calls };
+  }
+
+  test('flushes pending rows over the full data block (1,1,rows,cols)', () => {
+    const { ms, calls } = makeSheet(1);
+    ms.formatSheet();
+    assert.equal(calls.setValues.length, 1);
+    assert.deepEqual(calls.setValues[0].args, [1, 1, 3, 2]);
+    assert.deepEqual(calls.setValues[0].v, ms.data);
+    assert.equal(ms.updatesPending, 0);
+  });
+
+  test('does not write values when nothing is pending, and clamps widths', () => {
+    const { ms, calls } = makeSheet(0);
+    assert.equal(ms.formatSheet(), ms);
+    assert.equal(calls.setValues.length, 0);
+    assert.deepEqual(calls.resized, [1, 2]);
+    assert.equal(calls.widths[2], 200);
+  });
+});

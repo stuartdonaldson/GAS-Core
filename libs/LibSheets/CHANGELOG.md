@@ -1,5 +1,15 @@
 # LibSheets Changelog
 
+## v1.0.1 — 2026-12-14
+
+Fixed: `ManagedSheet.formatSheet()` flushed pending rows with
+`getRange(1, getLastRow(), getLastColumn)` (row/column swapped, `getLastColumn`
+never called, no row count), which throws or writes the wrong range whenever
+rows were pending. It now writes `getRange(1, 1, data.length, columns)`.
+`ManagedSheet` is also exported under the Node dual-export guard so the class
+can be tested with a mock Sheet. Bug was present in v1.0.0 and in the
+Groups-Users copy it was seeded from (GApps-ix0).
+
 ## v1.0.0 — 2026-06-17
 
 Initial canonical version, seeded from `GApps/apps/Groups-Users/scripts/libSheets.js`
