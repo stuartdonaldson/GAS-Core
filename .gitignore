@@ -25,3 +25,4 @@ local.settings.json
 __pycache__/
 desktop.ini
 *:Zone.Identifier
+.beads.gate.lock
