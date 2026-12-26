@@ -1,6 +1,6 @@
-# DRAFT — proposed amendment to `I13`, awaiting owner ruling
+# APPLIED — proposed amendment to `I13`, awaiting owner ruling
 
-**Status: DRAFT, NOT APPLIED. Do not edit `$DEVSTANDARD` from this file.**
+**Status: APPLIED 2026-12-26** — ratified by owner (`DevStandard-82fh`) and landed in DevStandard commit `9142549`. Retained as history; the normative text is `I13` in `$DEVSTANDARD/test-framework/sdlc-implementation-principles.md`.
 
 Filed by `GAS-Core-kto` (2026-09-14), follow-on from `GAS-Core-o4k`. This is a proposal only. The
 target file is `$DEVSTANDARD/test-framework/sdlc-implementation-principles.md`

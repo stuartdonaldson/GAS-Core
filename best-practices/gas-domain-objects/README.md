@@ -5,6 +5,11 @@
 which confines platform **identifiers**. This section documents the companion pattern for
 platform **types**, which identifier confinement alone does not close.
 
+**Ratified 2026-12-26** (`DevStandard-82fh`, DevStandard commit `9142549`): `I13` now carries type
+confinement, applying going forward. Normative text:
+`$DEVSTANDARD/test-framework/sdlc-implementation-principles.md`, `I13` ("A confined identifier does not
+confine the identifier's type" and the revised done-means).
+
 ## The gap
 
 `I13` as ratified 2026-09-14 says a boundary's identifier is named only inside its owning
